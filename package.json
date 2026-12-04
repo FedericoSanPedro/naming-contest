@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev:server": "tsnd src/server/server.ts"
+    "dev:server": "tsnd src/server/server.ts",
+    "dev:bundler": "webpack --watch --mode development"
   },
   "repository": {
     "type": "git",
@@ -20,11 +21,18 @@
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "mongodb": "^7.6.0",
-    "typescript": "^6.0.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-loader": "^9.6.2",
+    "typescript": "^6.0.3",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^10.5.0",
     "prettier": "^3.8.4",
     "ts-node-dev": "^2.0.0"

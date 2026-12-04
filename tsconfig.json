@@ -1,13 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "commonjs",
-    "lib": ["dom", "es2021", "scripthost"],
+    "target": "es2020",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["dom", "es2021"],
     "jsx": "react-jsx",
-    "moduleResolution": "node",
     "types": ["node"],
     "allowJs": true,
-    "downlevelIteration": true,
     "esModuleInterop": true,
     "preserveSymlinks": true,
     "resolveJsonModule": true,
