@@ -177,6 +177,11 @@ Solución: usar **ESLint 9** y pasar la configuración al formato nuevo. Así se
 
 ---
 
+npm i axios
+
+npm i @types/cors
+
+
 ## Comandos de Git
 
 ```bash

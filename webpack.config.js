@@ -1,3 +1,5 @@
+const webpack = require("webpack");
+
 module.exports = {
   entry: "./src/index.tsx",
   resolve: {
@@ -14,4 +16,11 @@ module.exports = {
       },
     ],
   },
+  plugins: [
+    new webpack.EnvironmentPlugin({
+      HOST: process.env.HOST || "0.0.0.0",
+      PORT: process.env.PORT || "3000",
+      API_SERVER_URL: process.env.API_SERVER_URL || "http://localhost:3000/api",
+    }),
+  ],
 };

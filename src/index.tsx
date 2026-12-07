@@ -1,10 +1,6 @@
-import { createRoot } from "react-dom/client";
+import { hydrateRoot } from "react-dom/client";
+import App from "./components/app";
 
-const App = () => {
-    return <div>Hello World</div>;
-};
+const container = document.getElementById("app")!;
 
-const container = document.getElementById('app')!;
-const root = createRoot(container);
-
-root.render(<App />);
+hydrateRoot(container, <App initialData={(window as any).initialData} />);
