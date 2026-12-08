@@ -38,6 +38,9 @@ module.exports = [
     rules: {
       "react/prop-types": "off",
       "react/react-in-jsx-scope": "off",
+      // La regla base de JS no entiende tipos de TS: marca como "sin usar"
+      // los nombres de parámetros en tipos como (contestId: string) => void.
+      "no-unused-vars": ["error", { args: "none" }],
 
       // You can do more rule customizations here...
     },
