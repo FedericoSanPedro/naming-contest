@@ -153,7 +153,7 @@ const container = document.getElementById("app")!;
 
 #### React 19
 
-- Se usa `createRoot` de `react-dom/client` (en lugar del viejo `ReactDOM.render`).
+- Se usa `hydrateRoot` (o `createRoot` si no hay renderizado en el servidor) de `react-dom/client`, en lugar del viejo `ReactDOM.render` / `ReactDOM.hydrate`.
 - Hay que instalar `@types/react` y `@types/react-dom`; sin ellos, el JSX aparece con errores en el editor y el bundler no compila.
 
 #### ESLint: de `.eslintrc.js` a `eslint.config.js`
@@ -175,11 +175,40 @@ Solución: usar **ESLint 9** y pasar la configuración al formato nuevo. Así se
 | `extends: ["eslint:recommended"]`           | `js.configs.recommended` del paquete `@eslint/js`      |
 | `rules: { ... }`                            | igual, `rules: { ... }`                                |
 
----
+### 6. API con Express + axios
 
-npm i axios
-
+```bash
+npm i axios cors
 npm i @types/cors
+```
+
+- `src/server/api-router.ts`: rutas de la API, montadas en `/api`. Usa `cors()` y `express.json()` para poder leer el `body` de los `POST`.
+- `src/api-client.ts`: funciones que llaman a la API con `axios` (se usan tanto en el servidor como en el navegador).
+- `src/public-config.ts`: URL de la API (`API_SERVER_URL`), que Webpack inyecta en el bundle con `EnvironmentPlugin`.
+
+| Método | Ruta                      | Body                                            | Qué hace                                         |
+| ------ | ------------------------- | ----------------------------------------------- | ------------------------------------------------ |
+| GET    | `/api/contests`           | –                                               | Lista de contests (id, nombre, categoría)        |
+| GET    | `/api/contests/:contestId` | –                                               | Un contest completo, con sus nombres propuestos  |
+| POST   | `/api/contests`           | `{ contestName, categoryName, description }`    | Crea un contest. `409` si ya existe ese nombre   |
+| POST   | `/api/contests/:contestId` | `{ name }`                                      | Agrega un nombre propuesto. `404` si no existe   |
+
+El `id` de los contests y de los nombres se genera a partir del texto: `"Mind Assembly"` → `mind-assembly`.
+
+### 7. Renderizado en el servidor y navegación
+
+- `src/server/render.tsx`: renderiza `App` en el servidor con `renderToString` y le pasa los datos iniciales (`initialData`).
+- `views/index.ejs`: inserta el HTML ya renderizado y guarda `initialData` en `window`.
+- `src/index.tsx`: usa `hydrateRoot` para que React "tome" el HTML que vino del servidor en lugar de volver a dibujarlo.
+- `src/components/app.tsx`: navegación entre la lista (`/`) y un contest (`/contest/:contestId`) con `history.pushState`, sin recargar la página.
+
+### 8. Proponer nombres y crear contests
+
+- `src/components/contest.tsx`: muestra la descripción, los nombres propuestos y un formulario para proponer uno nuevo.
+- `src/components/add-new-contest.tsx`: formulario al final de la lista para crear un contest; al crearlo, navega a su página.
+- `public/style.css`: estilos de los paneles y formularios.
+
+---
 
 
 ## Comandos de Git
@@ -190,3 +219,25 @@ git commit -m "mensaje"
 git push -u origin main   # la primera vez
 git push                  # las siguientes
 ```
+
+---
+
+## Resumen de errores corregidos
+
+Al agregar las funciones de proponer nombres y crear contests aparecieron **8 problemas** (7 errores y 1 warning), todos en dos archivos:
+
+**`src/server/api-router.ts` (4)**
+
+1. `router.express.json()` no existe y rompía el servidor al arrancar → `router.use(express.json())`.
+2. Faltaba la ruta `POST /contests/:contestId` que llama `addNewName` → se agregó.
+3. `POST /contests` sacaba los datos de `await connectClient()` en lugar de `req.body` → corregido, con validación.
+4. Se importaba `client` de `./db` sin usarlo, y una variable local con el mismo nombre lo tapaba → se quitó el import.
+
+**`src/components/contest.tsx` (4)**
+
+5. `addNewName(contestId: contest.id, ...)`: error de sintaxis, en JavaScript los argumentos no llevan nombre → `addNewName(contest.id, name)`.
+6. `event.target.newName` daba error de tipos en TypeScript → se usa un estado `newName`.
+7. El input tenía `value=""` y un `onChange` que no hacía nada, así que no se podía escribir → input controlado con `useState`.
+8. Warning de ESLint por dependencias del `useEffect` → se ajustó la lista de dependencias.
+
+`src/api-client.ts` no tenía errores. Además se agregó, sin instalar paquetes nuevos: la creación de contests desde la interfaz, el rechazo de contests con nombre repetido (`409`) y los textos de la interfaz en inglés.

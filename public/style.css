@@ -43,3 +43,92 @@ body {
 .contest-preview .contest {
   padding: 0.4rem 0.5rem;
 }
+
+/* Contest page */
+.contest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contest .panel {
+  border: 1px solid #ccc;
+}
+
+.contest .panel .title {
+  font-weight: bold;
+  background: #eee;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.contest .panel .body {
+  padding: 0.4rem 0.5rem;
+}
+
+.contest .panel .item {
+  padding: 0.4rem 0.5rem;
+}
+
+.contest .panel .item + .item {
+  border-top: 1px solid #eee;
+}
+
+.contest .link {
+  color: #06c;
+  text-decoration: none;
+}
+
+.contest .link:hover {
+  text-decoration: underline;
+}
+
+/* Formularios */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form input,
+.form textarea {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #ccc;
+}
+
+.form textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.form button {
+  align-self: flex-start;
+}
+
+.form .error {
+  color: #c00;
+}
+
+.add-new-contest {
+  border: 1px solid #ccc;
+  margin-top: 0.75rem;
+}
+
+.add-new-contest .title {
+  font-weight: bold;
+  background: #eee;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.add-new-contest .body {
+  padding: 0.5rem;
+}
+
+.add-new-contest > .link {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  color: #06c;
+  cursor: pointer;
+}

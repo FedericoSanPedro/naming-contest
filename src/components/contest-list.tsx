@@ -2,6 +2,7 @@ import ContestPreview from "./contest-preview";
 import { useEffect, useState } from "react";
 import { fetchContestList } from "../api-client";
 import Header from "./header";
+import AddNewContest from "./add-new-contest";
 
 const ContentList = ({
     initialContests,
@@ -32,6 +33,9 @@ const ContentList = ({
                     <ContestPreview key={contest.id} contest={contest} onClick={onContestClick} />
                 ))}
             </div>
+
+            {/* Al crear un contest, navegamos directamente a su página. */}
+            <AddNewContest onSuccess={(contest) => onContestClick(contest.id)} />
         </>
     );
 };
